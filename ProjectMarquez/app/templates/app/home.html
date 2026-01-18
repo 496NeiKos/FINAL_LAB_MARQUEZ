@@ -1,0 +1,11 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+
+<div class="home" style="--bg-image: url('{% static 'images/government_infra.jpg' %}')">
+    <h1>“Track the Projects. Trace the Budget. Trust the Government.”</h1>
+    <h2>This platform empowers communities to monitor government projects, follow public spending, and hold officials accountable through open discussion and verified information.</h2>
+    <a href="{% url 'login' %}">Get Started</a>
+</div>
+
+{% endblock %}

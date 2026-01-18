@@ -1,0 +1,30 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Boses Ng Bayan</title>
+  <link rel="stylesheet" href="{% static 'css/base.css' %}">
+  <link rel="icon" type="image/x-icon" href="{% static 'images/Zueqram.png' %}">
+</head>
+<body>
+  {%include 'app/navbar.html'%}
+    <div class="btn-logout">
+      {% if user.is_authenticated %}
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit">Logout: {{user.username}}</button>
+        </form>
+        {% else %}
+            <button onclick="location.href='{% url 'login' %}'">Login</button>
+
+        {% endif %}
+    </div>
+
+
+  {% block content %}
+
+  {% endblock %}
+  <script src="{% static 'js/base.js'%}"></script>
+</body>
+</html>

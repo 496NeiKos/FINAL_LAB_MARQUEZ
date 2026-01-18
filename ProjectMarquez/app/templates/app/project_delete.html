@@ -1,0 +1,12 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="form-db">
+    <h1>Delete Post</h1>
+    <form action="{% url 'project_delete' object.pk %}" method="post">
+        {% csrf_token %}
+        <p class="confirm-delete">Are you sure you want to delete "<strong>{{ project.title }}</strong>"?</p>
+        <input type="submit" class="confirm-button" value="Delete">
+    </form>
+</div>
+{% endblock %}

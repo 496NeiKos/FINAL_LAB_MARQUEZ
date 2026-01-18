@@ -1,0 +1,23 @@
+<header>
+    <nav class="head-nav">
+        <div class="nav-logo">
+            <a href="{% url 'home' %}">Home</a>
+        </div>
+        <div class="nav-links">
+            <a href="{% url 'project' %}">Project</a>
+
+            <a href="{% url 'project_create' %}">
+                {% if user.is_authenticated %}
+                    Contribute
+                {% else %}
+                    <a href="{% url 'login' %}">Contribute</a>
+                {% endif %}
+            </a>
+
+            <a href="{% url 'about' %}">About</a>
+            <a href="{% url 'signup' %}">Signup</a>
+
+
+        </div>
+    </nav>
+</header>

@@ -1,0 +1,52 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="form-db">
+    <h2>Signup</h2>
+    <form method="post">
+        {% csrf_token %}
+
+        <div>
+            <label for="username">Username</label>
+            <input type="text" placeholder="Enter Username" name="username">
+            {% for error in form.username.errors %}
+                <small style="color:red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div>
+            <label for="password1">Password</label>
+            <input type="password" placeholder="Enter Password" name="password1">
+            {% for error in form.password1.errors %}
+                <small style="color:red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div>
+            <label for="password2">Confirm Password</label>
+            <input type="password" placeholder="Confirm Password" name="password2">
+            {% for error in form.password2.errors %}
+                <small style="color:red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div>
+            <label for="age">Age</label>
+            <input type="text" placeholder="Enter Age" name="age">
+            {% for error in form.age.errors %}
+                <small style="color:red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div>
+            <label for="city">City</label>
+            <input type="text" placeholder="Enter City" name="city">
+            {% for error in form.city.errors %}
+                <small style="color:red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <button class="btn-log-sign" type="submit">Sign up</button>
+    </form>
+</div>
+{% endblock %}

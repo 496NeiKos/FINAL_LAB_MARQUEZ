@@ -1,0 +1,362 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #fdfdf7;
+    color: #1a1a1a;
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+a {
+    text-decoration: none;
+    color: #1a1a1a;
+}
+
+a:hover {
+    color: #0056b3;
+}
+
+
+
+
+.head-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 40px;
+    background-color: #eaeaea;
+    border-bottom: 1px solid #ccc;
+}
+
+.head-nav .nav-left img {
+    width: 50px;
+    height: 50px;
+    object-fit: contain;
+}
+
+.head-nav .nav-link {
+    display: flex;
+    gap: 150px;
+}
+
+.head-nav .nav-link a {
+    padding: 5px 10px;
+    border-radius: 5px;
+    transition: background-color 0.2s;
+}
+
+.head-nav .nav-link a:hover {
+    background-color: #d4d4d4;
+}
+
+.nav-links a{
+    padding-left: 20px;
+}
+
+.btn-logout{
+    position: absolute; /* allow it to float */
+    top: 76px; /* distance from top */
+    right: 30px; /* distance from right */
+    z-index: 10; /* make sure it is above background */
+}
+.btn-logout button{
+
+    padding: 6px 14px;
+    background-color: #d9d9d9;
+    border: 1px solid #bfbfbf;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    padding: 6px
+}
+
+
+
+
+.home {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    height: 91.5vh;
+    background: var(--bg-image) no-repeat center center / cover;
+    position: relative;
+}
+
+.home::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+.home h1,
+.home h2,
+.home a {
+    position: relative;
+    z-index: 1;
+    color: #fff;
+}
+
+.home h1 {
+    font-size: 2.5rem;
+    margin-bottom: 300px;
+}
+
+.home h2 {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin-bottom: 30px;
+}
+
+.home a {
+    background-color: #0056b3;
+    padding: 10px 25px;
+    border-radius: 5px;
+    color: #fff;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.home a:hover {
+    background-color: #003d80;
+}
+
+
+
+.search-bar button{
+    margin-top: 10px;
+    margin-left: 5px;
+    padding: 8px 16px;
+    background-color: #d9d9d9;
+    border: 1px solid #bfbfbf;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+.search-bar input{
+    margin-left: 30px;
+    padding: 8px 16px;
+    background-color: #d9d9d9;
+    border: 1px solid #bfbfbf;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+
+.form-db {
+    background-color: #f9f9f2;
+    border: 1px solid #ccc;
+    padding: 25px;
+    margin: 30px auto;
+    width: 90%;
+    max-width: 600px;
+    border-radius: 8px;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.1);
+}
+
+.form-db h1,
+.form-db h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    font-family: 'Georgia', serif;
+}
+
+.form-db label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.form-db input[type="text"],
+.form-db input[type="password"],
+.form-db input[type="email"],
+.form-db input[type="number"],
+.form-db input[type="date"],
+.form-db select,
+.form-db textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #aaa;
+    border-radius: 4px;
+    background-color: #fffdf5;
+    font-size: 16px;
+}
+
+.form-db textarea {
+    height: 100px;
+    resize: vertical;
+}
+
+.confirm-button {
+    display: inline-block;
+    background-color: #0056b3;
+    color: #fff;
+    font-weight: bold;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.confirm-button:hover {
+    background-color: #003d80;
+}
+
+.confirm-delete {
+    text-align: center;
+    font-weight: bold;
+    margin: 20px 0;
+    color: #b30000;
+}
+
+
+
+
+
+
+.project-table {
+    width: 98%;
+    border-collapse: collapse;
+    margin: 20px auto;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.project-table th,
+.project-table td {
+    border: 1px solid #999;
+    padding: 10px;
+    text-align: left;
+}
+
+.project-table th {
+    background-color: #f2f2e8;
+    font-weight: bold;
+}
+
+.project-table tr:nth-child(even) {
+    background-color: #f9f9f2;
+}
+
+.update-link,
+.delete-link,
+.edit-confirm,
+.delete-confirm {
+    background-color: #0056b3;
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 0.9rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.update-link:hover,
+.delete-link:hover,
+.edit-confirm:hover,
+.delete-confirm:hover {
+    background-color: #003d80;
+}
+
+h1-db{
+    text-align:center;
+    margin-top: 30px;
+}
+
+
+
+
+.about-page {
+    width: 90%;
+    max-width: 1300px;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    font-family: 'Times New Roman', Times, serif;
+    color: #1a1a1a;
+}
+
+.about-page .about-contact {
+    border: 1px solid #999;
+    padding: 20px;
+    border-radius: 5px;
+    width: 320px;
+    background-color: #fdfdf7;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+
+.about-page .about-contact h3 {
+    margin-bottom: 15px;
+    font-family: 'Georgia', serif;
+}
+
+.about-page .about-contact p {
+    margin-bottom: 5px;
+    line-height: 1.4;
+}
+
+.about-page .about-goals h3 {
+    font-family: 'Georgia', serif;
+    margin-bottom: 15px;
+    font-size: 1.4rem;
+}
+
+.about-page .about-goals h4 {
+    margin-top: 20px;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+    font-weight: bold;
+}
+
+.about-page .about-goals p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+    text-align: justify;
+}
+
+
+
+
+
+
+
+.document-section {
+    background-color: #fdfdf7;
+    border: 1px solid #ccc;
+    padding: 20px;
+    margin-bottom: 25px;
+    font-family: 'Times New Roman', Times, serif;
+    line-height: 1.5;
+}
+
+
+
+
+
+
+.return-link {
+    display: inline-block;
+    margin-bottom: 10px;
+    color: #0056b3;
+}
+
+.return-link:hover {
+    color: #003d80;
+}

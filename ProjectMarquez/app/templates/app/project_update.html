@@ -1,0 +1,148 @@
+{% extends 'app/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<form class="form-db" action="{% url 'project_update' object.pk %}" method="post">
+    {% csrf_token %}
+    <h1 class="h1-db">Edit Post</h1>
+
+    <div>
+        <label for="id_title">Title:</label>
+        <input type="text" id="id_title" name="title"
+               value="{{ form.title.value|default:'' }}">
+        {% for error in form.title.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_gov_agency">Government Agency:</label>
+        <select id="id_gov_agency" name="gov_agency">
+            <option value="">-- Select Government Agency --</option>
+            {% for gov_agency in gov_agencys %}
+            <option value="{{ gov_agency.pk }}"
+                {% if gov_agency.pk|stringformat:"s" == form.gov_agency.value %}selected{% endif %}>
+                {{ gov_agency.name }}
+            </option>
+            {% endfor %}
+        </select>
+        {% for error in form.gov_agency.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_location">Location:</label>
+        <select id="id_location" name="location">
+            <option value="">-- Select Location --</option>
+            {% for location in locations %}
+            <option value="{{ location.pk }}"
+                {% if location.pk|stringformat:"s" == form.location.value %}selected{% endif %}>
+                {{ location.name }}
+            </option>
+            {% endfor %}
+        </select>
+        {% for error in form.location.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_description">Description:</label>
+        <textarea id="id_description" name="description">{{ form.description.value|default:'' }}</textarea>
+        {% for error in form.description.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_purpose">Purpose:</label>
+        <input type="text" id="id_purpose" name="purpose"
+               value="{{ form.purpose.value|default:'' }}">
+        {% for error in form.purpose.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_beneficiary">Beneficiary:</label>
+        <input type="text" id="id_beneficiary" name="beneficiary"
+               value="{{ form.beneficiary.value|default:'' }}">
+        {% for error in form.beneficiary.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_budget">Budget:</label>
+        <input type="number" id="id_budget" name="budget"
+               value="{{ form.budget.value|default:'' }}">
+        {% for error in form.budget.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_cost">Cost:</label>
+        <input type="number" id="id_cost" name="cost"
+               value="{{ form.cost.value|default:'' }}">
+        {% for error in form.cost.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_date">Date:</label>
+        <input type="date" id="id_date" name="date"
+               value="{{ form.date.value|date:'Y-m-d' }}">
+        {% for error in form.date.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_status">Progress %:</label>
+        <input type="text" id="id_status" name="status"
+               value="{{ form.status.value|default:'' }}">
+        {% for error in form.status.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_authorizer">Authorized By:</label>
+        <select id="id_authorizer" name="authorizer">
+            <option value="">-- Select Project Authorizer --</option>
+            {% for authorizer in authorizers %}
+            <option value="{{ authorizer.pk }}"
+                {% if authorizer.pk|stringformat:"s" == form.authorizer.value %}selected{% endif %}>
+                {{ authorizer.name }}
+            </option>
+            {% endfor %}
+        </select>
+        {% for error in form.authorizer.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <div>
+        <label for="id_user">Contributor Name:</label>
+        <select id="id_user" name="user">
+            <option value="">-- Select Post User --</option>
+            {% for user in users %}
+            <option value="{{ user.pk }}"
+                {% if user.pk|stringformat:"s" == form.user.value %}selected{% endif %}>
+                {{ user }}
+            </option>
+            {% endfor %}
+        </select>
+        {% for error in form.user.errors %}
+            <small style="color: red;">{{ error }}</small>
+        {% endfor %}
+    </div>
+
+    <input class="confirm-button" type="submit" value="Update">
+</form>
+
+{% endblock %}

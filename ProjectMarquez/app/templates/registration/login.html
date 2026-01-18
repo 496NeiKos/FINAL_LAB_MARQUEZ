@@ -1,0 +1,31 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="form-db">
+    <h2>Login</h2>
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="username">Username</label>
+            <input type="text" placeholder="Enter Username" name="username" id="username" required>
+            {% for error in form.username.errors %}
+                <small style="color: red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <div>
+            <label for="password">Password</label>
+            <input type="password" placeholder="Enter Password" name="password" id="password" required>
+            {% for error in form.password.errors %}
+                <small style="color: red;">{{ error }}</small>
+            {% endfor %}
+        </div>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <div style="text-align:center; margin-top:15px;">
+        <a href="{% url 'signup' %}">Don't have an account? Signup</a>
+    </div>
+</div>
+{% endblock %}

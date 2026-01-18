@@ -1,0 +1,63 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="project-list-page">
+    <div class="search-bar">
+        <form method="get" action="{% url 'project' %}">
+            <input type="text" name="q" placeholder="Search Project Name" value="{{ search_query }}">
+            <button type="submit">Search</button>
+        </form>
+    </div>
+
+    <table class="project-table">
+        <thead>
+            <tr>
+                <th>Project Title</th>
+                <th>Government Agency</th>
+                <th>Location</th>
+                <th>Description</th>
+                <th>Purpose</th>
+                <th>Beneficiary</th>
+                <th>Budget(PHP)</th>
+                <th>Cost(PHP)</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Authorized By</th>
+                <th>Contributor Name</th>
+                <th>Update</th>
+                <th>Delete</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for project in projects %}
+            <tr>
+                <td>{{ project.title }}</td>
+                <td>{{ project.gov_agency.name }}</td>
+                <td>{{ project.location.name }}</td>
+                <td>{{ project.description }}</td>
+                <td>{{ project.purpose }}</td>
+                <td>{{ project.beneficiary }}</td>
+                <td>{{ project.budget }}</td>
+                <td>{{ project.cost }}</td>
+                <td>{{ project.date }}</td>
+                <td>{{ project.status }}</td>
+                <td>{{ project.authorizer.name }}</td>
+                <td>{{ project.user }}</td>
+                <td><a class="update-link" href="{% url 'project_update' project.pk %}">Update</a></td>
+                <td><a class="delete-link" href="{% url 'project_delete' project.pk %}">Delete</a></td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="14">No projects listed.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+        <tfoot>
+            <tr>
+                <td>Total Posts</td>
+                <td colspan="13">{{ total_projects }}</td>
+            </tr>
+        </tfoot>
+    </table>
+</div>
+{% endblock %}

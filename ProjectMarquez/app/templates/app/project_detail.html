@@ -1,0 +1,41 @@
+{% extends 'app/base.html' %}
+{% load static %}
+{% block content %}
+<div class="project-detail">
+    <a class="return-link" href="{% url 'project' %}">&larr; Return</a>
+
+    <table class="project-table">
+        <tr>
+            <th>Project Title</th>
+            <th>Government Agency</th>
+            <th>Description</th>
+            <th>Purpose</th>
+            <th>Beneficiary</th>
+            <th>Budget</th>
+            <th>Cost</th>
+            <th>Date</th>
+            <th>Progress</th>
+            <th>Authorized By</th>
+            <th>Contributor Name</th>
+        </tr>
+        <tr>
+            <td>{{ project.title }}</td>
+            <td>{{ project.gov_agency }}</td>
+            <td>{{ project.description }}</td>
+            <td>{{ project.purpose }}</td>
+            <td>{{ project.beneficiary }}</td>
+            <td>{{ project.budget }}</td>
+            <td>{{ project.cost }}</td>
+            <td>{{ project.date }}</td>
+            <td>{{ project.status }}</td>
+            <td>{{ project.authorizer }}</td>
+            <td>{{ project.user }}</td>
+        </tr>
+    </table>
+
+    <div class="detail-actions">
+        <a class="edit-confirm" href="{% url 'project_update' project.pk %}">Edit Project</a>
+        <a class="delete-confirm" href="{% url 'project_delete' project.pk %}">Delete Project</a>
+    </div>
+</div>
+{% endblock %}
